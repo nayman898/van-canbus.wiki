@@ -21,6 +21,11 @@ work still needed before installation.
 4. Install and start the [laptop tools](https://github.com/nayman898/van-canbus/wiki/Laptop-Tools).
 5. Compare the readings with the [CAN protocol](https://github.com/nayman898/van-canbus/wiki/CAN-Protocol).
 
+For direct phone viewing without a PC or Pi, use the
+[Android app guide](https://github.com/nayman898/van-canbus/wiki/Android-App): APK installation, U2C connection,
+two-temperature display, CSV logging/export, and troubleshooting. In the wiki,
+this is the **Android dashboard** sidebar entry (`Android-App`).
+
 Vehicle-power tests are a later stage in the [harness plan](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power),
 not a prerequisite for reproducing the USB-powered bench network.
 
