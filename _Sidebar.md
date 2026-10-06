@@ -9,5 +9,8 @@
 - [Firmware](https://github.com/nayman898/van-canbus/wiki/Firmware)
 - [CAN protocol](https://github.com/nayman898/van-canbus/wiki/CAN-Protocol)
 - [Dashboard and monitoring](https://github.com/nayman898/van-canbus/wiki/Laptop-Tools)
+- [Android dashboard](https://github.com/nayman898/van-canbus/wiki/Android-App)
+- [Checks and build downloads](https://github.com/nayman898/van-canbus/wiki/Automation)
+- [Wiki publishing](https://github.com/nayman898/van-canbus/wiki/Wiki-Publishing)
 
 [Source repository](https://github.com/nayman898/van-canbus)

@@ -4,12 +4,22 @@ A build-in-progress engine monitoring system for a **1982 Ford E-350**.
 This repository contains the STM32 firmware, a laptop dashboard, and wiring
 notes so others can follow along with the build.
 
-The first node uses an ST NUCLEO-G0B1RE and an Adafruit CAN Pal transceiver.
-A BTT U2C V2.1 connects the bus to the laptop. This is a custom telemetry
-network, not an OBD-II scanner or decoder for a factory vehicle network.
+The native [Android dashboard](https://github.com/nayman898/van-canbus/wiki/Android-App) connects a BTT U2C
+directly to a phone or head unit over USB Host, without requiring a laptop or
+Raspberry Pi in the vehicle.
 
-The current bench firmware transmits a Classical CAN heartbeat and the first
-TX3 coolant-temperature input at 500 kbit/s.
+[GitHub Actions](https://github.com/nayman898/van-canbus/wiki/Automation) tests the host tools and CAN encoders,
+builds both firmware configurations and the Android APK, and publishes the
+generated wiki after successful pushes to `main`. Build downloads are attached
+to each workflow run.
+
+The first node uses an ST NUCLEO-G0B1RE and an Adafruit CAN Pal transceiver.
+A BTT U2C V2.1 connects the bus to either the Android app or laptop. This is a
+custom telemetry network, not an OBD-II scanner or decoder for a factory
+vehicle network.
+
+The current bench firmware transmits a Classical CAN heartbeat and two TX3
+coolant-temperature inputs (pre- and post-radiator) at 500 kbit/s.
 
 The provisional vehicle wiring and connector allocation are documented in
 [the engine-node harness plan](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power).
@@ -24,23 +34,25 @@ flowchart LR
     TX3[TX3 coolant sensor] -->|Analog voltage| MCU[NUCLEO-G0B1RE]
     MCU -->|CAN TX / RX| PAL[Adafruit CAN Pal]
     PAL <-->|CAN-H / CAN-L + ground| U2C[BTT U2C V2.1]
-    U2C <-->|USB| PC[Python monitor / browser dashboard]
+    U2C <-->|USB| HOST[Android app or laptop dashboard]
 ```
 
 The Nucleo samples the sensor and encodes the messages. The CAN Pal provides
-the physical CAN interface; the U2C bridges the bus to the laptop. The working
-bench setup uses USB power for the Nucleo and U2C.
+the physical CAN interface; the U2C bridges the bus to Android or the laptop.
+The working bench setup uses USB power for the Nucleo and U2C.
 
 ## Current status
 
 | Area | What exists today |
 | --- | --- |
 | CAN and coolant channel 1 | Working on the bench at 500 kbit/s |
+| Android app | Native U2C dashboard, raw-frame view, and CSV logging |
 | Laptop tools | Terminal monitor and live browser dashboard |
 | Vehicle harness | Provisional 6-pin power/CAN and 12-pin sensor allocations |
 | Vehicle power | Protection parts selected; assembly/vehicle validation still pending in the build notes |
-| Additional sensors | Second coolant channel and pressure inputs planned |
-| Recording | No built-in file recording or playback yet |
+| Coolant channel 2 | Post-radiator firmware/dashboard/app support; physical bench validation pending |
+| Additional sensors | Pressure inputs planned |
+| Recording | Raw-frame CSV recording and export in the Android app |
 
 ## Follow the build
 
@@ -54,6 +66,7 @@ bench setup uses USB power for the Nucleo and U2C.
 | [Firmware](https://github.com/nayman898/van-canbus/wiki/Firmware) | Build, programming, and source walkthrough |
 | [CAN protocol](https://github.com/nayman898/van-canbus/wiki/CAN-Protocol) | Message layouts, units, fault flags, and examples |
 | [Laptop tools](https://github.com/nayman898/van-canbus/wiki/Laptop-Tools) | Dashboard, terminal monitor, setup, and limitations |
+| [Android app](https://github.com/nayman898/van-canbus/wiki/Android-App) | Direct U2C connection, phone setup, and logging |
 
 ## Bench wiring
 
@@ -78,9 +91,9 @@ end. With all USB cables unplugged, CAN-H to CAN-L should measure about 60 ohms.
 - Period: 500 ms
 - Payload: protocol, node, status, sequence, and 32-bit little-endian uptime
 - Nucleo LED PA5 toggles whenever a heartbeat is successfully queued
-- Coolant identifier: standard 11-bit ID `0x110`
-- Coolant period: 250 ms
-- Coolant input: Arduino A0 / PA0 / ADC1_IN0
+- Coolant identifiers: `0x110` pre-radiator, `0x111` post-radiator (standard 11-bit)
+- Coolant period: 250 ms per sensor
+- Coolant inputs: pre-radiator A0 / PA0 / ADC1_IN0; post-radiator A1 / PA1 / ADC1_IN1
 - TX3 pull-up: nominal 2.47 kohm to 3.3 V
 
 | Byte | Meaning |
@@ -91,12 +104,12 @@ end. With all USB cables unplugged, CAN-H to CAN-L should measure about 60 ohms.
 | 3 | Rolling sequence counter |
 | 4-7 | Uptime in milliseconds, little-endian |
 
-Coolant frame `0x110`:
+Coolant frames `0x110` and `0x111`:
 
 | Byte | Meaning |
 | ---: | --- |
 | 0 | Protocol version (`1`) |
-| 1 | Sensor (`1` = thermostat-outlet coolant) |
+| 1 | Sensor (`1` = pre-radiator, `2` = post-radiator) |
 | 2 | Status (`0` valid, bit 0 open, bit 1 short, bit 2 ADC, bit 3 calculation) |
 | 3 | Rolling sequence counter |
 | 4-5 | Averaged 12-bit ADC count, little-endian |
