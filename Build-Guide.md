@@ -34,6 +34,9 @@ not a prerequisite for reproducing the USB-powered bench network.
 | Information | Maintained in |
 | --- | --- |
 | Parts and sensor circuit | [Hardware](https://github.com/nayman898/van-canbus/wiki/Hardware) |
+| Ford 400M CoilX RPM input | [RPM circuit](https://github.com/nayman898/van-canbus/wiki/RPM-Input) |
+| GlowShift senders and calibration | [GlowShift inputs](https://github.com/nayman898/van-canbus/wiki/GlowShift-Inputs) |
+| Three-channel pressure input board | [Circuit and assembly](https://github.com/nayman898/van-canbus/wiki/GlowShift-Circuit) |
 | Board-to-board bench wiring | [Bench setup](https://github.com/nayman898/van-canbus/wiki/Bench-Setup) |
 | External connector cavity assignments | [Harness plan](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power) |
 | Firmware build and source organization | [Firmware](https://github.com/nayman898/van-canbus/wiki/Firmware) |
