@@ -107,6 +107,11 @@ fault presentation. They do not validate MCU timing, physical wiring, sensor
 calibration, or vehicle-input protection. Those need the documented bench and
 hardware checks.
 
+For the native C encoder checks, ESP32 host checks, JavaScript checks and
+workflow validation used in CI, see [local verification commands](https://github.com/nayman898/van-canbus/wiki/Automation#run-equivalent-checks-locally).
+The classic ESP32 gateway is a separate firmware project; its pinned Arduino
+core, wiring, build and flash commands are in the [ESP32 guide](https://github.com/nayman898/van-canbus/wiki/ESP32-Logger).
+
 ---
 
 Maintained in [docs/firmware.md](https://github.com/nayman898/van-canbus/blob/main/docs/firmware.md). Edit the repository documentation and re-export to update this page.

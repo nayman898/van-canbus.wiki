@@ -3,7 +3,8 @@
 [Documentation index](https://github.com/nayman898/van-canbus/wiki/Build-Guide) · [Next: bench setup](https://github.com/nayman898/van-canbus/wiki/Bench-Setup)
 
 The first node uses development boards and a small discrete sensor circuit.
-There is no custom PCB or finalized enclosure design in this repository yet.
+There is no custom production PCB yet. Printable cabin cases and engine-node
+holders are available as first-fit prototypes in [Printed cases and mounts](https://github.com/nayman898/van-canbus/wiki/Printed-Cases).
 
 The [Ford 400M RPM input](https://github.com/nayman898/van-canbus/wiki/RPM-Input) uses the selected prefab CoilX adapter
 and a proposed 3.3V level-converter module. Installation, RPM firmware and
@@ -49,7 +50,11 @@ Nucleo 3V3
     |
    470 ohm
     |
-    +-------- 1 kohm -------- A0 / PA0 / ADC1_IN0
+    +-------- 1 kohm --------+---- A0 / PA0 / ADC1_IN0
+    |                       |
+    |                     100 nF
+    |                       |
+    |                      GND
     |
  TX3 thermistor
     |
