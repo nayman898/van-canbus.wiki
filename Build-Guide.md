@@ -44,6 +44,7 @@ not a prerequisite for reproducing the USB-powered bench network.
 | Python commands and dashboard behavior | [Laptop tools](https://github.com/nayman898/van-canbus/wiki/Laptop-Tools) |
 | Completed work and open design decisions | [Build progress](https://github.com/nayman898/van-canbus/wiki/Build-Progress) |
 | Phone dashboard and CSV recording | [Android app](https://github.com/nayman898/van-canbus/wiki/Android-App) |
+| Permanent ESP32 logger and local Wi-Fi downloads | [ESP32 logger](https://github.com/nayman898/van-canbus/wiki/ESP32-Logger) |
 | Automated tests, build downloads, and maintenance | [Automation](https://github.com/nayman898/van-canbus/wiki/Automation) |
 | Generated GitHub wiki | [Wiki publishing](https://github.com/nayman898/van-canbus/wiki/Wiki-Publishing) |
 

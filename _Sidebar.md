@@ -11,6 +11,7 @@
 - [Harness and vehicle power](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power)
 - [Firmware](https://github.com/nayman898/van-canbus/wiki/Firmware)
 - [CAN protocol](https://github.com/nayman898/van-canbus/wiki/CAN-Protocol)
+- [ESP32 CAN logger and Wi-Fi](https://github.com/nayman898/van-canbus/wiki/ESP32-Logger)
 - [Dashboard and monitoring](https://github.com/nayman898/van-canbus/wiki/Laptop-Tools)
 - [Android dashboard](https://github.com/nayman898/van-canbus/wiki/Android-App)
 - [Checks and build downloads](https://github.com/nayman898/van-canbus/wiki/Automation)
