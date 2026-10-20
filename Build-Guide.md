@@ -26,7 +26,7 @@ work still needed before installation.
 
 For direct phone viewing without a PC or Pi, use the
 [Android app guide](https://github.com/nayman898/van-canbus/wiki/Android-App): APK installation, U2C connection,
-two-temperature display, CSV logging/export, and troubleshooting. In the wiki,
+coolant and fuel display, CSV logging/export, and troubleshooting. In the wiki,
 this is the **Android dashboard** sidebar entry (`Android-App`).
 
 Vehicle-power tests are a later stage in the [harness plan](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power),
@@ -41,6 +41,7 @@ not a prerequisite for reproducing the USB-powered bench network.
 | Ford 400M CoilX RPM input | [RPM circuit](https://github.com/nayman898/van-canbus/wiki/RPM-Input) |
 | GlowShift senders and calibration | [GlowShift inputs](https://github.com/nayman898/van-canbus/wiki/GlowShift-Inputs) |
 | Three-channel pressure input board | [Circuit and assembly](https://github.com/nayman898/van-canbus/wiki/GlowShift-Circuit) |
+| Single fuel sender, isolated bench circuit and calibration | [Fuel level](https://github.com/nayman898/van-canbus/wiki/Fuel-Level) |
 | Board-to-board bench wiring | [Bench setup](https://github.com/nayman898/van-canbus/wiki/Bench-Setup) |
 | External connector cavity assignments | [Harness plan](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power) |
 | Firmware build and source organization | [Firmware](https://github.com/nayman898/van-canbus/wiki/Firmware) |

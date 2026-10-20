@@ -9,6 +9,7 @@
 - [Ford 400M RPM circuit](https://github.com/nayman898/van-canbus/wiki/RPM-Input)
 - [GlowShift pressure inputs](https://github.com/nayman898/van-canbus/wiki/GlowShift-Inputs)
 - [Build the pressure input board](https://github.com/nayman898/van-canbus/wiki/GlowShift-Circuit)
+- [Fuel-level bench input](https://github.com/nayman898/van-canbus/wiki/Fuel-Level)
 - [Bench setup](https://github.com/nayman898/van-canbus/wiki/Bench-Setup)
 - [Harness and vehicle power](https://github.com/nayman898/van-canbus/wiki/Harness-and-Power)
 - [Firmware](https://github.com/nayman898/van-canbus/wiki/Firmware)
